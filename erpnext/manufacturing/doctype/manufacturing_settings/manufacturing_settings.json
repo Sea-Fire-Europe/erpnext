@@ -37,7 +37,9 @@
   "capacity_planning_for_days",
   "mins_between_operations",
   "other_settings_section",
-  "set_op_cost_and_scrap_from_sub_assemblies",
+  "update_bom_costs_automatically",
+  "update_default_bom_automatically",
+  "set_op_cost_and_scrape_from_sub_assemblies",
   "column_break_23",
   "make_serial_no_batch_from_work_order"
  ],
@@ -243,6 +245,13 @@
    "fieldname": "enforce_time_logs",
    "fieldtype": "Check",
    "label": "Enforce Time Logs"
+  },
+  {
+   "default": "0",
+   "description": "Run an update task in the background to update related BOMs every time the default BOM is changed for an Item",
+   "fieldname": "update_default_bom_automatically",
+   "fieldtype": "Check",
+   "label": "Update Default BOM Automatically"
   }
  ],
  "icon": "icon-wrench",
