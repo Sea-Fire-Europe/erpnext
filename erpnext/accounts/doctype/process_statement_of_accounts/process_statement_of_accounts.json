@@ -58,7 +58,9 @@
   "cc_to",
   "section_break_30",
   "body",
-  "help_text"
+  "help_text",
+  "include_break",
+  "show_net_values_in_party_account"
  ],
  "fields": [
   {
@@ -173,7 +175,15 @@
    "label": "Start Date"
   },
   {
-   "depends_on": "eval: (doc.report == 'General Ledger');",
+   "default": "Group by Voucher (Consolidated)",
+   "depends_on": "eval:(doc.report == 'General Ledger');",
+   "fieldname": "group_by",
+   "fieldtype": "Select",
+   "label": "Group By",
+   "options": "\nGroup by Voucher\nGroup by Voucher (Consolidated)"
+  },
+  {
+   "description": "Leave blank to select party currency",
    "fieldname": "currency",
    "fieldtype": "Link",
    "label": "Currency",
@@ -432,5 +442,6 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
+ "states": [],
  "track_changes": 1
 }
