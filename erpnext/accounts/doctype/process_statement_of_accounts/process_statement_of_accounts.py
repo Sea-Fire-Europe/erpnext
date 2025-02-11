@@ -165,15 +165,17 @@ def get_statement_dict(doc, get_statement_dict=False):
 	ageing = ""
 
 	for entry in doc.customers:
-		if doc.include_ageing:
-			ageing = set_ageing(doc, entry)
-
 		tax_id = frappe.get_doc("Customer", entry.customer).tax_id
+		company_currency = get_company_currency(doc.company)
 		presentation_currency = (
 			doc.currency
 			or get_party_account_currency("Customer", entry.customer, doc.company)
-			or get_company_currency(doc.company)
+			or company_currency
 		)
+		in_party_currency = False if presentation_currency == company_currency else True
+
+		if doc.include_ageing:
+			ageing = set_ageing(doc, entry, in_party_currency)
 
 		filters = get_common_filters(doc)
 		if doc.ignore_exchange_rate_revaluation_journals:
@@ -191,6 +193,7 @@ def get_statement_dict(doc, get_statement_dict=False):
 				continue
 		else:
 			filters.update(get_ar_filters(doc, entry))
+			filters.in_party_currency = in_party_currency
 			ar_res = get_ar_soa(filters)
 			col, res = ar_res[0], ar_res[1]
 			if not res:
@@ -203,7 +206,7 @@ def get_statement_dict(doc, get_statement_dict=False):
 	return statement_dict
 
 
-def set_ageing(doc, entry):
+def set_ageing(doc, entry, in_party_currency):
 	ageing_filters = frappe._dict(
 		{
 			"company": doc.company,
@@ -215,6 +218,8 @@ def set_ageing(doc, entry):
 			"range4": 120,
 			"party_type": "Customer",
 			"party": [entry.customer],
+			"ignore_err": doc.ignore_exchange_rate_revaluation_journals,
+			"in_party_currency": in_party_currency,
 		}
 	)
 	col1, ageing = get_ageing(ageing_filters)
